@@ -1,0 +1,125 @@
+<svg viewBox="0 0 900 470" width="900" height="470" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Google Sans', 'Segoe UI', Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 16px; font-weight: 600; fill: #1f2328; }
+    .zone-label { font-size: 12px; font-weight: 600; fill: #0969da; }
+    .node-title { font-size: 13px; font-weight: 600; fill: #1f2328; }
+    .node-sub { font-size: 11px; fill: #57606a; }
+    .edge-label { font-size: 11px; fill: #24292f; font-weight: 500; }
+    .vpc-box { fill: #f8fafc; stroke: #0969da; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ext-box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.25; }
+    .arrow { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#df-arrow-dark); }
+    .arrow-bi { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-start: url(#df-arrow-dark-start); marker-end: url(#df-arrow-dark); }
+    .arrow-blue { fill: none; stroke: #0969da; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#df-arrow-blue); }
+  </style>
+
+  <defs>
+    <marker id="df-arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#24292f"/>
+    </marker>
+    <marker id="df-arrow-dark-start" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#24292f"/>
+    </marker>
+    <marker id="df-arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0969da"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="900" height="470" fill="#ffffff"/>
+  <text class="title" x="24" y="30">Trackhouse — Application &amp; Data Flow</text>
+
+  <!-- VPC Boundary around Backend -->
+  <rect class="vpc-box" x="296" y="64" width="276" height="332" rx="16"/>
+  <text class="zone-label" x="314" y="86">AWS VPC (Backend)</text>
+
+  <!-- ==================== LEFT: CLIENTS & RECIPIENTS ==================== -->
+
+  <!-- Authenticated Users (Laptop) -->
+  <g transform="translate(56, 74)">
+    <rect x="12" y="10" width="52" height="34" rx="4" fill="#ffffff" stroke="#24292f" stroke-width="2.2"/>
+    <rect x="17" y="15" width="42" height="24" rx="1.5" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+    <path d="M 4 48 L 72 48 L 66 54 L 10 54 Z" fill="#24292f"/>
+    <text class="node-title" x="38" y="72" text-anchor="middle">Authenticated Users</text>
+    <text class="node-sub" x="38" y="86" text-anchor="middle">Signed Cookies</text>
+  </g>
+
+  <!-- Share Recipients (Globe / Link) -->
+  <g transform="translate(56, 256)">
+    <circle cx="38" cy="30" r="24" fill="#ddf4ff" stroke="#0969da" stroke-width="2"/>
+    <ellipse cx="38" cy="30" rx="11" ry="24" fill="none" stroke="#0969da" stroke-width="1.5"/>
+    <line x1="14" y1="30" x2="62" y2="30" stroke="#0969da" stroke-width="1.5"/>
+    <line x1="18" y1="19" x2="58" y2="19" stroke="#0969da" stroke-width="1.2"/>
+    <line x1="18" y1="41" x2="58" y2="41" stroke="#0969da" stroke-width="1.2"/>
+    <text class="node-title" x="38" y="72" text-anchor="middle">Share Recipients</text>
+    <text class="node-sub" x="38" y="86" text-anchor="middle">Signed Share Tokens</text>
+  </g>
+
+  <!-- ==================== CENTRE: API & DATABASE ==================== -->
+
+  <!-- ECS Fargate (trackhouse-api) -->
+  <g transform="translate(402, 114)">
+    <rect x="8" y="6" width="48" height="44" rx="6" fill="#ed7100"/>
+    <polygon points="32,12 46,20 46,36 32,44 18,36 18,20" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <path d="M 32 28 L 32 44 M 32 28 L 46 20 M 32 28 L 18 20" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <text class="node-title" x="32" y="66" text-anchor="middle">trackhouse-api</text>
+    <text class="node-sub" x="32" y="80" text-anchor="middle">Django + DRF (Fargate)</text>
+  </g>
+
+  <!-- Postgres (RDS) -->
+  <g transform="translate(402, 286)">
+    <path d="M 12 16 L 12 48 C 12 54 52 54 52 48 L 52 16 Z" fill="#2e73b8"/>
+    <ellipse cx="32" cy="16" rx="20" ry="6" fill="#5294cf" stroke="#1f5891" stroke-width="1.2"/>
+    <path d="M 12 27 C 12 33 52 33 52 27 M 12 38 C 12 44 52 44 52 38" fill="none" stroke="#1f5891" stroke-width="1.2"/>
+    <text class="node-title" x="32" y="70" text-anchor="middle">Postgres (RDS)</text>
+    <text class="node-sub" x="32" y="84" text-anchor="middle">Users, orgs, playlists, links</text>
+  </g>
+
+  <!-- ==================== RIGHT: STRIPE & S3 ==================== -->
+
+  <!-- Stripe API -->
+  <g transform="translate(716, 74)">
+    <rect class="ext-box" x="4" y="4" width="112" height="76" rx="12"/>
+    <rect x="44" y="14" width="32" height="22" rx="4" fill="#635bff"/>
+    <text x="60" y="29" text-anchor="middle" fill="#ffffff" style="font-size:12px;font-weight:700;">S</text>
+    <text class="node-title" x="60" y="54" text-anchor="middle">Stripe API</text>
+    <text class="node-sub" x="60" y="68" text-anchor="middle">Billing &amp; payments</text>
+  </g>
+
+  <!-- Amazon S3 -->
+  <g transform="translate(744, 254)">
+    <path d="M 10 16 L 15 52 C 15 56 49 56 49 52 L 54 16 Z" fill="#e05243"/>
+    <ellipse cx="32" cy="16" rx="22" ry="6" fill="#f07568" stroke="#c93b2b" stroke-width="1.5"/>
+    <path d="M 16 15 C 16 4 48 4 48 15" fill="none" stroke="#727676" stroke-width="2"/>
+    <text x="32" y="38" text-anchor="middle" fill="#ffffff" style="font-size:11px;font-weight:700;">S3</text>
+    <text class="node-title" x="32" y="72" text-anchor="middle">Amazon S3</text>
+    <text class="node-sub" x="32" y="86" text-anchor="middle">Audio masters &amp; HLS</text>
+  </g>
+
+  <!-- ==================== NUMBERED DATA FLOW ARROWS ==================== -->
+
+  <!-- 1. Authenticated Users -> trackhouse-api -->
+  <path class="arrow-blue" d="M 140 108 L 240 108 L 240 138 L 398 138"/>
+  <text class="edge-label" x="220" y="100" text-anchor="middle">1. HTTPS API Requests</text>
+
+  <!-- 2. Share Recipients -> trackhouse-api -->
+  <path class="arrow-blue" d="M 140 286 L 240 286 L 240 162 L 398 162"/>
+  <text class="edge-label" x="220" y="278" text-anchor="middle">2. Open Share (/s/&lt;token&gt;)</text>
+
+  <!-- 3. trackhouse-api <-> Postgres (RDS) -->
+  <line class="arrow-bi" x1="434" y1="204" x2="434" y2="294"/>
+  <text class="edge-label" x="444" y="250">3. SQL Queries</text>
+
+  <!-- 4. trackhouse-api -> Stripe API -->
+  <path class="arrow" d="M 468 138 L 620 138 L 620 112 L 714 112"/>
+  <text class="edge-label" x="640" y="104" text-anchor="middle">4. Billing Calls</text>
+
+  <!-- 5. trackhouse-api -> Amazon S3 (Presign / Upload) -->
+  <path class="arrow" d="M 468 162 L 620 162 L 620 290 L 748 290"/>
+  <text class="edge-label" x="646" y="282" text-anchor="middle">5. Presign / Upload</text>
+
+  <!-- 6. Share Recipients <-> Amazon S3 (Direct Presigned Download) -->
+  <path class="arrow-blue" d="M 94 352 L 94 434 L 776 434 L 776 350"/>
+  <text class="edge-label" x="435" y="426" text-anchor="middle">6. Direct Presigned Audio Stream / Download (302 Redirect)</text>
+
+</svg>

@@ -1,0 +1,217 @@
+<svg viewBox="0 0 960 560" width="960" height="560" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Google Sans', 'Segoe UI', Arial, sans-serif; fill: #1f2328; }
+    .title { font-size: 16px; font-weight: 600; fill: #1f2328; }
+    .zone-label { font-size: 13px; font-weight: 600; fill: #24292f; }
+    .node-title { font-size: 13px; font-weight: 600; fill: #1f2328; }
+    .node-sub { font-size: 11px; fill: #57606a; }
+    .mono { font-family: 'Google Sans Code', ui-monospace, monospace; font-size: 11px; fill: #0969da; }
+    .edge-label { font-size: 10.5px; fill: #57606a; font-weight: 500; }
+    .aws-box { fill: #ffffff; stroke: #24292f; stroke-width: 2; }
+    .vpc-box { fill: #f8fafc; stroke: #0969da; stroke-width: 1.75; }
+    .ext-box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.25; }
+    .arrow { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-dark); }
+    .arrow-bi { fill: none; stroke: #24292f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-start: url(#arrow-dark-start); marker-end: url(#arrow-dark); }
+    .arrow-blue { fill: none; stroke: #0969da; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow-blue); }
+    .arrow-dashed { fill: none; stroke: #cf222e; stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linecap: round; marker-end: url(#arrow-red); }
+  </style>
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#24292f"/>
+    </marker>
+    <marker id="arrow-dark-start" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 9 1.5 L 1 5 L 9 8.5 z" fill="#24292f"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+  <text class="title" x="24" y="30">Trackhouse — High-Level AWS &amp; CI/CD Architecture</text>
+
+  <!-- AWS Cloud Container -->
+  <rect class="aws-box" x="210" y="56" width="540" height="476" rx="18"/>
+  <!-- AWS Cloud Badge (top right) -->
+  <g transform="translate(650, 34)">
+    <path d="M 18 32 C 8 32 4 24 8 17 C 10 10 18 6 26 9 C 32 3 44 5 47 14 C 55 15 58 24 52 30 C 50 32 46 32 42 32 Z" fill="#ed7100"/>
+    <text x="30" y="25" text-anchor="middle" fill="#ffffff" style="font-size:12px;font-weight:700;">AWS</text>
+  </g>
+  <text class="zone-label" x="480" y="516" text-anchor="middle">AWS Cloud — Production Account 111122223333 (ap-southeast-2)</text>
+
+  <!-- VPC Container inside AWS Cloud -->
+  <rect class="vpc-box" x="340" y="210" width="270" height="270" rx="16"/>
+  <!-- VPC Cloud Badge (top left of VPC) -->
+  <g transform="translate(362, 188)">
+    <path d="M 14 28 C 6 28 3 21 6 15 C 8 9 15 6 22 8 C 27 3 37 5 40 12 C 47 13 49 21 44 26 C 42 28 39 28 36 28 Z" fill="#0969da"/>
+    <text x="25" y="22" text-anchor="middle" fill="#ffffff" style="font-size:10.5px;font-weight:700;">VPC</text>
+  </g>
+
+  <!-- ==================== EXTERNAL LEFT: INTERNET / GITHUB / CLIENTS ==================== -->
+
+  <!-- GitHub Actions -->
+  <g transform="translate(46, 95)">
+    <circle cx="38" cy="34" r="28" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+    <!-- Octocat silhouette -->
+    <path d="M 38 15 C 27 15 19 23 19 34 C 19 42.5 24.5 49.7 32.1 52.3 C 33 52.5 33.4 51.9 33.4 51.4 L 33.4 48.2 C 28 49.4 26.9 45.6 26.9 45.6 C 26 43.3 24.7 42.7 24.7 42.7 C 23 41.5 24.9 41.5 24.9 41.5 C 26.8 41.7 27.8 43.5 27.8 43.5 C 29.5 46.4 32.3 45.6 33.4 45.1 C 33.6 43.8 34.1 43 34.6 42.5 C 30.3 42 25.8 40.3 25.8 32.8 C 25.8 30.7 26.6 28.9 27.8 27.6 C 27.6 27.1 26.9 25.1 28 22.4 C 28 22.4 29.6 21.9 33.4 24.4 C 35 24 36.6 23.7 38.2 23.7 C 39.8 23.7 41.4 24 43 24.4 C 46.8 21.9 48.4 22.4 48.4 22.4 C 49.5 25.1 48.8 27.1 48.6 27.6 C 49.8 28.9 50.6 30.7 50.6 32.8 C 50.6 40.3 46.1 42 41.8 42.5 C 42.5 43.1 43.1 44.3 43.1 46.1 L 43.1 51.4 C 43.1 51.9 43.5 52.5 44.4 52.3 C 52 49.7 57.5 42.5 57.5 34 C 57.5 23 49 15 38 15 Z" fill="#0969da"/>
+    <text class="node-title" x="38" y="78" text-anchor="middle">GitHub Actions</text>
+    <text class="node-sub" x="38" y="93" text-anchor="middle">trackhouse/platform</text>
+    <text class="node-sub" x="38" y="107" text-anchor="middle" style="fill:#cf222e;">(Gap: repo:*)</text>
+  </g>
+
+  <!-- Clients / Internet -->
+  <g transform="translate(46, 260)">
+    <!-- Laptop icon -->
+    <rect x="12" y="12" width="52" height="34" rx="4" fill="#ffffff" stroke="#24292f" stroke-width="2.2"/>
+    <rect x="17" y="17" width="42" height="24" rx="1.5" fill="#ddf4ff" stroke="#0969da" stroke-width="1.2"/>
+    <path d="M 4 50 L 72 50 L 66 56 L 10 56 Z" fill="#24292f"/>
+    <text class="node-title" x="38" y="75" text-anchor="middle">Clients (Internet)</text>
+    <text class="node-sub" x="38" y="90" text-anchor="middle">Web app &amp; share links</text>
+  </g>
+
+  <!-- ==================== AWS ACCOUNT (OUTSIDE VPC) ==================== -->
+
+  <!-- IAM Role + Key (on AWS boundary / top-left) -->
+  <g transform="translate(232, 86)">
+    <!-- Padlock / Key icon -->
+    <rect x="14" y="22" width="36" height="26" rx="4" fill="#0969da"/>
+    <path d="M 22 22 L 22 14 C 22 8 42 8 42 14 L 42 22" fill="none" stroke="#0969da" stroke-width="4"/>
+    <circle cx="32" cy="34" r="3.5" fill="#ffffff"/>
+    <path d="M 32 37 L 32 42" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <text class="node-title" x="32" y="64" text-anchor="middle">IAM Role</text>
+    <text class="mono" x="32" y="78" text-anchor="middle">gha-deploy</text>
+  </g>
+
+  <!-- Amazon ECR -->
+  <g transform="translate(360, 86)">
+    <circle cx="32" cy="28" r="24" fill="#ed7100"/>
+    <!-- Container crane / box -->
+    <rect x="20" y="26" width="24" height="14" rx="1.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <path d="M 26 26 L 26 40 M 32 26 L 32 40 M 38 26 L 38 40 M 32 14 L 32 24 M 22 24 L 32 18 L 42 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <text class="node-title" x="32" y="66" text-anchor="middle">Amazon ECR</text>
+    <text class="node-sub" x="32" y="80" text-anchor="middle">Container images</text>
+  </g>
+
+  <!-- AWS Secrets Manager -->
+  <g transform="translate(495, 86)">
+    <rect x="10" y="6" width="44" height="44" rx="8" fill="#dd344c"/>
+    <!-- Key icon inside -->
+    <circle cx="25" cy="28" r="6" fill="none" stroke="#ffffff" stroke-width="2.3"/>
+    <path d="M 31 28 L 46 28 M 39 28 L 39 34 M 44 28 L 44 34" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+    <text class="node-title" x="32" y="66" text-anchor="middle">Secrets Manager</text>
+    <text class="mono" x="32" y="80" text-anchor="middle">prod/*</text>
+  </g>
+
+  <!-- Amazon S3 (Right inside AWS Cloud) -->
+  <g transform="translate(642, 232)">
+    <!-- Red S3 Bucket -->
+    <path d="M 10 16 L 15 52 C 15 56 49 56 49 52 L 54 16 Z" fill="#e05243"/>
+    <ellipse cx="32" cy="16" rx="22" ry="6" fill="#f07568" stroke="#c93b2b" stroke-width="1.5"/>
+    <path d="M 16 15 C 16 4 48 4 48 15" fill="none" stroke="#727676" stroke-width="2"/>
+    <text x="32" y="38" text-anchor="middle" fill="#ffffff" style="font-size:11px;font-weight:700;">S3</text>
+    <text class="node-title" x="32" y="72" text-anchor="middle">Amazon S3 (×3)</text>
+    <text class="node-sub" x="32" y="86" text-anchor="middle">assets, static, hls</text>
+  </g>
+
+  <!-- Amazon GuardDuty -->
+  <g transform="translate(642, 376)">
+    <!-- Shield icon -->
+    <path d="M 32 6 L 52 14 L 52 28 C 52 40 43 49 32 54 C 21 49 12 40 12 28 L 12 14 Z" fill="#8c4fff"/>
+    <path d="M 32 18 L 32 32 M 32 38 L 32 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <text class="node-title" x="32" y="70" text-anchor="middle">GuardDuty</text>
+    <text class="node-sub" x="32" y="84" text-anchor="middle">S3 &amp; CloudTrail</text>
+  </g>
+
+  <!-- ==================== INSIDE VPC ==================== -->
+
+  <!-- Amazon ECS Fargate -->
+  <g transform="translate(443, 240)">
+    <!-- Orange ECS Container Icon -->
+    <rect x="8" y="6" width="48" height="44" rx="6" fill="#ed7100"/>
+    <polygon points="32,12 46,20 46,36 32,44 18,36 18,20" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <path d="M 32 28 L 32 44 M 32 28 L 46 20 M 32 28 L 18 20" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <text class="node-title" x="32" y="66" text-anchor="middle">ECS Fargate</text>
+    <text class="mono" x="32" y="80" text-anchor="middle">trackhouse-api</text>
+  </g>
+
+  <!-- Amazon RDS (Postgres) -->
+  <g transform="translate(443, 374)">
+    <!-- Blue RDS Cylinder -->
+    <path d="M 12 16 L 12 48 C 12 54 52 54 52 48 L 52 16 Z" fill="#2e73b8"/>
+    <ellipse cx="32" cy="16" rx="20" ry="6" fill="#5294cf" stroke="#1f5891" stroke-width="1.2"/>
+    <path d="M 12 27 C 12 33 52 33 52 27 M 12 38 C 12 44 52 44 52 38" fill="none" stroke="#1f5891" stroke-width="1.2"/>
+    <text class="node-title" x="32" y="70" text-anchor="middle">Postgres (RDS)</text>
+    <text class="node-sub" x="32" y="84" text-anchor="middle">Users, orgs, links</text>
+  </g>
+
+  <!-- ==================== EXTERNAL RIGHT: STRIPE & ALERTS ==================== -->
+
+  <!-- Stripe API -->
+  <g transform="translate(804, 244)">
+    <rect class="ext-box" x="4" y="6" width="108" height="72" rx="12"/>
+    <rect x="42" y="16" width="32" height="22" rx="4" fill="#635bff"/>
+    <text x="58" y="31" text-anchor="middle" fill="#ffffff" style="font-size:12px;font-weight:700;">S</text>
+    <text class="node-title" x="58" y="54" text-anchor="middle">Stripe API</text>
+    <text class="node-sub" x="58" y="68" text-anchor="middle">Billing</text>
+  </g>
+
+  <!-- Security Alerts Email -->
+  <g transform="translate(804, 376)">
+    <rect class="ext-box" x="4" y="6" width="108" height="72" rx="12"/>
+    <rect x="42" y="18" width="32" height="22" rx="3" fill="none" stroke="#cf222e" stroke-width="1.8"/>
+    <path d="M 42 19 L 58 31 L 74 19" fill="none" stroke="#cf222e" stroke-width="1.8"/>
+    <text class="node-title" x="58" y="54" text-anchor="middle">Alert Email</text>
+    <text class="node-sub" x="58" y="68" text-anchor="middle" style="fill:#cf222e;">(Unowned)</text>
+  </g>
+
+  <!-- ==================== ARROWS & FLOWS ==================== -->
+
+  <!-- GitHub Actions -> IAM Role (OIDC) -->
+  <line class="arrow-blue" x1="118" y1="126" x2="240" y2="126"/>
+  <text class="edge-label" x="178" y="118" text-anchor="middle">OIDC</text>
+
+  <!-- IAM Role -> ECR -->
+  <line class="arrow" x1="292" y1="120" x2="362" y2="120"/>
+  <text class="edge-label" x="327" y="112" text-anchor="middle">Push</text>
+
+  <!-- IAM Role -> ECS (UpdateService) -->
+  <path class="arrow" d="M 264 170 L 264 252 L 444 252"/>
+  <text class="edge-label" x="302" y="245">Deploy</text>
+
+  <!-- ECR -> ECS Fargate (Pull image) -->
+  <path class="arrow" d="M 392 170 L 392 232 L 444 232"/>
+  <text class="edge-label" x="418" y="225" text-anchor="middle">Pull</text>
+
+  <!-- Secrets Manager -> ECS Fargate -->
+  <line class="arrow" x1="527" y1="170" x2="527" y2="270"/>
+  <path class="arrow" d="M 527 270 L 500 270"/>
+  <text class="edge-label" x="556" y="198">Inject</text>
+
+  <!-- Clients -> ECS Fargate (HTTPS) -->
+  <line class="arrow-blue" x1="124" y1="292" x2="444" y2="292"/>
+  <text class="edge-label" x="275" y="285" text-anchor="middle">HTTPS / API &amp; Share Links</text>
+
+  <!-- Clients -> S3 (Presigned URLs) -->
+  <path class="arrow-blue" d="M 84 360 L 84 500 L 728 500 L 728 274 L 702 274"/>
+  <text class="edge-label" x="380" y="493" text-anchor="middle">Presigned S3 Downloads / Streaming</text>
+
+  <!-- ECS Fargate <-> RDS -->
+  <line class="arrow-bi" x1="475" y1="328" x2="475" y2="376"/>
+
+  <!-- ECS Fargate -> S3 -->
+  <line class="arrow-bi" x1="504" y1="274" x2="646" y2="274"/>
+  <text class="edge-label" x="576" y="267" text-anchor="middle">Read / Presign</text>
+
+  <!-- ECS Fargate -> Stripe API -->
+  <path class="arrow" d="M 504 294 L 620 294 L 620 340 L 862 340 L 862 326"/>
+
+  <!-- GuardDuty -> Alert Email -->
+  <line class="arrow-dashed" x1="706" y1="416" x2="804" y2="416"/>
+  <text class="edge-label" x="755" y="408" text-anchor="middle">Findings</text>
+
+</svg>

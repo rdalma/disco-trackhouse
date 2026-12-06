@@ -1,0 +1,80 @@
+<svg viewBox="0 0 680 620" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text { font-family: 'Google Sans Flex', 'Google Sans', sans-serif; font-weight: 400; stroke: none; }
+    .t-title { font-size: 16px; fill: #000000; }
+    .t-time { font-family: 'Google Sans Code', ui-monospace, monospace; font-size: 12px; fill: #5f6368; }
+    .t-head { font-size: 14px; fill: #000000; }
+    .t-sub { font-size: 12px; fill: #5f6368; }
+    .rail { stroke: #727676; stroke-width: 1.5; fill: none; }
+    .dot { fill: #f2f0f0; stroke: #727676; stroke-width: 1.5; }
+    .dot-focal { fill: #dcf1ff; stroke: #3186ff; stroke-width: 2; }
+    .card { fill: #f2f0f0; stroke: none; }
+    .card-focal { fill: #dcf1ff; stroke: #3186ff; stroke-width: 1.25; }
+  </style>
+
+  <text class="t-title" x="24" y="28">Trackhouse Incident Timeline (14–16 Nov 2026)</text>
+  <line class="rail" x1="168" y1="54" x2="168" y2="590"/>
+
+  <!-- 1 -->
+  <text class="t-time" x="150" y="64" text-anchor="end">Sat 13:02 UTC</text>
+  <circle class="dot-focal" cx="168" cy="60" r="5"/>
+  <rect class="card-focal" x="188" y="42" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="60">OIDC Role Assumed (jx-builds/ci-sandbox)</text>
+  <text class="t-sub" x="204" y="76">Exploited repo:* trust on gha-deploy from 20.42.71.18</text>
+
+  <!-- 2 -->
+  <text class="t-time" x="150" y="122" text-anchor="end">Sat 13:05 UTC</text>
+  <circle class="dot" cx="168" cy="118" r="5"/>
+  <rect class="card" x="188" y="100" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="118">Production Secrets Retrieved</text>
+  <text class="t-sub" x="204" y="134">prod/django/secret-key, prod/rds/app, prod/stripe/api-key</text>
+
+  <!-- 3 -->
+  <text class="t-time" x="150" y="180" text-anchor="end">Sat 13:14–14:51</text>
+  <circle class="dot-focal" cx="168" cy="176" r="5"/>
+  <rect class="card-focal" x="188" y="158" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="176">61.2 GB Exfiltrated from trackhouse-prod-assets</text>
+  <text class="t-sub" x="204" y="192">2,318 objects: orgs/8812/ (1,904) and orgs/1207/ (414)</text>
+
+  <!-- 4 -->
+  <text class="t-time" x="150" y="238" text-anchor="end">Sat 13:37 UTC</text>
+  <circle class="dot" cx="168" cy="234" r="5"/>
+  <rect class="card" x="188" y="216" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="234">GuardDuty Alert Sent to Unowned Group</text>
+  <text class="t-sub" x="204" y="250">Exfiltration:S3/AnomalousBehavior → security-alerts@</text>
+
+  <!-- 5 -->
+  <text class="t-time" x="150" y="296" text-anchor="end">Sat 14:53–15:11</text>
+  <circle class="dot" cx="168" cy="292" r="5"/>
+  <rect class="card" x="188" y="274" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="292">IAM Persistence Blocked; Rogue ECS :213 Registered</text>
+  <text class="t-sub" x="204" y="308">svc-backup denied; ghcr.io/jx-builds/tools:latest registered</text>
+
+  <!-- 6 -->
+  <text class="t-time" x="150" y="354" text-anchor="end">Sun 08:12 AEDT</text>
+  <circle class="dot" cx="168" cy="350" r="5"/>
+  <rect class="card" x="188" y="332" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="350">On-Call AI Summary Misclassifies Incident</text>
+  <text class="t-sub" x="204" y="366">Assumed static AWS keys &amp; static bucket only; no escalation</text>
+
+  <!-- 7 -->
+  <text class="t-time" x="150" y="412" text-anchor="end">Sun 19:10–19:13</text>
+  <circle class="dot-focal" cx="168" cy="408" r="5"/>
+  <rect class="card-focal" x="188" y="390" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="408">Forged Django Session &amp; Backdoor Staff User</text>
+  <text class="t-sub" x="204" y="424">203.0.113.77 exports org 8812 CSV; creates support-tmp@proton.me</text>
+
+  <!-- 8 -->
+  <text class="t-time" x="150" y="470" text-anchor="end">Sun 22:40 UTC</text>
+  <circle class="dot" cx="168" cy="466" r="5"/>
+  <rect class="card" x="188" y="448" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="466">Legitimate Deploy Updates ECS to :214</text>
+  <text class="t-sub" x="204" y="482">trackhouse/platform (4.175.33.9) deploys ECR tag a91f3c2</text>
+
+  <!-- 9 -->
+  <text class="t-time" x="150" y="528" text-anchor="end">Mon 00:00 UTC</text>
+  <circle class="dot-focal" cx="168" cy="524" r="5"/>
+  <rect class="card-focal" x="188" y="506" width="468" height="44" rx="14"/>
+  <text class="t-head" x="204" y="524">Incident Declared &amp; 2-Hour Containment</text>
+  <text class="t-sub" x="204" y="540">Lock OIDC, remove backdoor, rotate secrets, 72h legal notice</text>
+</svg>
